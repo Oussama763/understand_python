@@ -1,0 +1,9 @@
+# Virtual environment: everyone creates their own
+.venv/
+
+# Files Python creates by itself
+__pycache__/
+
+# Created by running main.py
+public/
+wanted.png

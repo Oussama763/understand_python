@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pirate.NAME }}</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--paper: {{ pirate.PAPER }}; --ink: {{ pirate.INK }}">
+<header>
+  <img class="poster" src="{{ pirate.ID }}.png" alt="Wanted poster of {{ pirate.NAME }}">
+  <div>
+    <p class="nickname">{{ nickname }}</p>
+    <h1>{{ pirate.NAME }}</h1>
+    <p class="job">{{ pirate.JOB }}</p>
+    <p>{{ pirate.ABOUT }}</p>
+    <p class="bounty">Bounty: ${{ "{:,}".format(bounty) }}</p>
+    <nav>
+      {% for label, url in pirate.LINKS.items() %}
+      <a href="{{ url }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Skills</h2>
+    <ul>
+      {% for skill, level in pirate.SKILLS.items() %}
+      <li><span>{{ skill }}</span><meter max="100" value="{{ level }}"></meter></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2>Projects</h2>
+    {% for project, text in pirate.PROJECTS.items() %}
+    <article><h3>{{ project }}</h3><p>{{ text }}</p></article>
+    {% endfor %}
+  </section>
+</main>
+</body>
+</html>

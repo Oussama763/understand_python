@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Crew</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--paper: #1d1612; --ink: #e9d5aa">
+<div class="wall">
+  <h1>The Crew</h1>
+  <p>{{ crew|length }} wanted. Click a poster, or scan it.</p>
+  <div class="posters">
+    {% for pirate in crew %}
+    <a href="{{ pirate.ID }}.html"><img src="{{ pirate.ID }}.png" alt="{{ pirate.NAME }}"></a>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>
